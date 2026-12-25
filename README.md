@@ -1,8 +1,8 @@
-### https://b09901143.github.io/mayhem-mmr-tw/
-
 # ARAM Mayhem 台服 MMR 參考排行
 
 本專案為台服 ARAM Mayhem（隨機單中：大混戰，Queue 2400）的非官方研究與相對排名參考。
+
+### 網址 : https://b09901143.github.io/mayhem-mmr-tw/
 
 ## 採樣規模
 
