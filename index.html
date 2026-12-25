@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayhem MMR TW</title>
+<style>
+:root{color-scheme:dark;--bg:#10131a;--panel:#181e29;--panel2:#202735;--line:#2b3442;--text:#ecf0f8;--muted:#9aa9bc;--accent:#83d3bb;--amber:#f3bd79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.5 system-ui,"Noto Sans TC",sans-serif;color:var(--text)}
+main{max-width:1200px;margin:0 auto;padding:42px 24px 64px}
+header{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font-size:38px;line-height:1.12;letter-spacing:-1.4px;margin:0 0 8px}p{margin:0}.sub{color:var(--muted);max-width:700px}
+.status{display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-size:12px;border:1px solid #41655e;padding:7px 10px;border-radius:999px}
+.dot{width:7px;height:7px;background:var(--accent);border-radius:50%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;min-width:0}
+.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:6px;white-space:nowrap}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.toolbar{padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.search{flex:1;min-width:220px;position:relative;display:flex;align-items:center}
+.search input{width:100%}input,select,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}button:not(:disabled){cursor:pointer}
+input::placeholder{color:var(--muted)}
+label{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}
+.table-scroll{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{background:#1c2330;color:var(--muted);font-size:12px}th{text-align:left;font-weight:600;padding:12px 15px}
+td{border-top:1px solid var(--line);padding:12px 15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tbody tr:hover{background:#202938}
+.rank{width:17%;font-variant-numeric:tabular-nums}.name{width:34%;font-weight:600}.equiv{width:18%}.count{width:13%;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.pct{width:18%;text-align:right;color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
+.tier-label{display:inline-flex;align-items:center;gap:7px;font-weight:650;white-space:nowrap}.tier-label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.top-pct{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:2px}.tier-label[data-tier="challenger"]{color:#71dfea}.tier-label[data-tier="grandmaster"]{color:#ff8989}.tier-label[data-tier="master"]{color:#d8a2ff}.tier-label[data-tier="diamond"]{color:#a5b5ff}.tier-label[data-tier="emerald"]{color:#69dea7}.tier-label[data-tier="platinum"]{color:#8acccf}.tier-label[data-tier="gold"]{color:#efc36c}.tier-label[data-tier="silver"]{color:#c1cbd9}.tier-label[data-tier="bronze"]{color:#d59e72}.tier-label[data-tier="iron"]{color:#afb5bc}.reference{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.reference summary{cursor:pointer;font-weight:650}.reference summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.reference p{margin:10px 0;color:var(--muted);font-size:12px}.reference a{color:var(--accent)}.ref-table th,.ref-table td{padding:7px 10px;font-variant-numeric:tabular-nums}.ref-table th:first-child{width:28%}.ref-table td:nth-child(2),.ref-table td:nth-child(3){text-align:right}.ref-table th:not(:first-child){text-align:right}.reference .table-scroll{margin-top:10px}
+th.count,th.pct{color:var(--muted)}
+.bar{height:3px;background:var(--accent);margin-top:5px;border-radius:3px;margin-left:auto;opacity:.7}
+.pagination{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.controls{display:flex;align-items:center;gap:8px}.controls input{width:78px;text-align:center;padding:8px}.controls button{padding:7px 11px}
+.note{color:var(--muted);font-size:12px;margin-top:16px}.empty{text-align:center;padding:40px;color:var(--muted)}
+.error{color:#ffb3a6}.low{color:var(--amber)}
+@media(max-width:640px){main{padding:24px 10px 48px}h1{font-size:28px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:12px}.metric strong{font-size:21px}th,td{padding:10px 8px}.table-scroll>table{min-width:620px}.ref-table th:first-child{width:26%}.reference .table-scroll>table{min-width:460px}.rank{font-size:12px}.toolbar{gap:10px}.search{min-width:100%;flex-basis:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>Mayhem MMR TW</h1><p class="sub">台服大混戰 · 配對百分位估計（非 Riot 官方 MMR）</p></div>
+ <div class="status" id="status"><span class="dot"></span>載入資料中</div>
+</header>
+<div class="metrics">
+ <div class="metric"><span>收錄對局</span><strong id="matches">—</strong></div>
+ <div class="metric"><span>評分玩家</span><strong id="players">—</strong></div>
+ <div class="metric"><span>評分覆蓋率</span><strong id="coverage">—</strong></div>
+ <div class="metric"><span>Split-half Reliability</span><strong id="reliability">—</strong></div>
+</div>
+<section aria-label="MMR 排行榜">
+ <div class="toolbar">
+  <div class="search"><input id="search" type="search" placeholder="搜尋 Riot ID 或名稱…" aria-label="搜尋 Riot ID"></div>
+  <label>收錄場次 <select id="minGames"><option value="0">不限</option><option value="5">≥ 5</option><option value="10">≥ 10</option><option value="20">≥ 20</option><option value="30">≥ 30</option><option value="50">≥ 50</option></select></label>
+  <label>參考段位 <select id="tierFilter" aria-label="參考段位篩選"><option value="">不限</option></select></label>
+  <label>每頁 <select id="pageSize"><option>50</option><option>100</option><option>200</option></select></label>
+ </div>
+ <div class="table-scroll"><table><thead><tr><th class="rank">樣本名次</th><th class="name">Riot ID</th><th class="equiv" title="台服單雙排段位分布的等百分位換算，非實際段位">參考段位</th><th class="count">場次</th><th class="pct">百分位 / Top</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">載入中…</td></tr></tbody></table></div>
+ <div class="pagination">
+  <div id="summary">—</div>
+  <div class="controls"><button id="prev" aria-label="上一頁">上一頁</button><input type="number" id="page" min="1" value="1" aria-label="頁碼"><span id="pages">/ 1</span><button id="next" aria-label="下一頁">下一頁</button></div>
+ </div>
+</section>
+<details class="reference" id="rankReference"><summary>完整參考段位對照（31 個段位）</summary>
+<p>依據 <a href="https://heimerdinger.lol/rank-distribution/tw" target="_blank" rel="noopener noreferrer">Heimerdinger.lol 台服單雙排分布</a> 2026-12-21 快照（315,032 位積分玩家），依各段位累積人數換算。這不是 Mayhem 官方段位，也不是玩家的真實單雙排段位；表內界線四捨五入至小數點後三位。</p>
+<div class="table-scroll"><table class="ref-table"><thead><tr><th>參考段位</th><th>百分位區間</th><th>Top % 區間</th></tr></thead><tbody id="refRows"></tbody></table></div></details>
+<div class="note" id="notes">此工具僅供本機研究。百分位是評分樣本內的相對位置；不是 Riot 內部 MMR，也不保證涵蓋全台服。</div>
+<div class="note">相同的四捨五入百分位顯示並列名次區間；場次不足代表資料較少，不是個人準確率。段位僅為單雙排分布的等百分位參考，所有篩選均不會重新計算全體排名。</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString("zh-TW");
+const norm=s=>String(s).normalize("NFKC").toLocaleLowerCase();
+// Frozen TW Ranked Solo/Duo distribution, counted 2026-12-21 03:39 UTC.
+const rankCounts=[
+ ["菁英","challenger",200],["宗師","grandmaster",500],["大師","master",2374],
+ ["鑽石 I","diamond",1818],["鑽石 II","diamond",4031],["鑽石 III","diamond",1740],["鑽石 IV","diamond",5077],
+ ["翡翠 I","emerald",10846],["翡翠 II","emerald",6142],["翡翠 III","emerald",8552],["翡翠 IV","emerald",18205],
+ ["白金 I","platinum",7598],["白金 II","platinum",11411],["白金 III","platinum",14194],["白金 IV","platinum",24685],
+ ["金牌 I","gold",10583],["金牌 II","gold",15934],["金牌 III","gold",18350],["金牌 IV","gold",26818],
+ ["銀牌 I","silver",12515],["銀牌 II","silver",16369],["銀牌 III","silver",16267],["銀牌 IV","silver",19082],
+ ["銅牌 I","bronze",11173],["銅牌 II","bronze",12702],["銅牌 III","bronze",12498],["銅牌 IV","bronze",15250],
+ ["鐵牌 I","iron",5406],["鐵牌 II","iron",2425],["鐵牌 III","iron",1095],["鐵牌 IV","iron",1192]
+];
+const rankTotal=rankCounts.reduce((sum,r)=>sum+r[2],0);
+let cumulative=0;
+const referenceRanks=rankCounts.map(([name,tier,count])=>{
+ const minTop=cumulative/rankTotal*100;
+ cumulative+=count;
+ return {name,tier,count,minTop,maxTop:cumulative/rankTotal*100};
+});
+function rankFor(p){
+ if(typeof p!=="number"||!Number.isFinite(p)||p<0||p>100)return -1;
+ const top=100-p;
+ // At an exact cumulative boundary choose the higher ranked division.
+ let lo=0,hi=referenceRanks.length-1;
+ while(lo<hi){const mid=(lo+hi)>>1;if(top<=referenceRanks[mid].maxTop+1e-10)hi=mid;else lo=mid+1}
+ return lo;
+}
+function makeTier(idx){
+ const span=document.createElement("span");
+ const ref=referenceRanks[idx];
+ if(!ref){span.textContent="—";return span}
+ span.className="tier-label";span.dataset.tier=ref.tier;span.textContent=ref.name;
+ span.title="台服單雙排等百分位參考（非實際段位）";
+ return span;
+}
+function populateReference(){
+ const select=$("tierFilter"), tbody=$("refRows"), frag=document.createDocumentFragment();
+ for(let i=0;i<referenceRanks.length;i++){
+   const r=referenceRanks[i], opt=document.createElement("option");opt.value=String(i);opt.textContent=r.name;select.append(opt);
+   const tr=document.createElement("tr"), a=document.createElement("td"),b=document.createElement("td"),c=document.createElement("td");
+   a.append(makeTier(i));b.textContent=(100-r.maxTop).toFixed(3)+"–"+(100-r.minTop).toFixed(3);
+   c.textContent=r.minTop.toFixed(3)+"–"+r.maxTop.toFixed(3)+"%";
+   tr.append(a,b,c);frag.append(tr)
+ }
+ tbody.append(frag)
+}
+populateReference();
+
+let DATA=[], filtered=[], page=1, timer, loaded=false, model;
+const set=(id,text)=>$(id).textContent=text;
+function render(){
+ const size=Number($("pageSize").value),pages=Math.max(1,Math.ceil(filtered.length/size));
+ page=Math.min(Math.max(1,page),pages);$("page").value=page;$("page").max=pages;
+ set("pages","/ "+fmt(pages));$("prev").disabled=page<=1;$("next").disabled=page>=pages;
+ let start=(page-1)*size,end=Math.min(start+size,filtered.length);
+ set("summary",filtered.length?fmt(start+1)+"–"+fmt(end)+" / "+fmt(filtered.length)+" 位玩家":"0 位玩家");
+ const tbody=$("rows");tbody.replaceChildren();
+ if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent=loaded?"查無符合條件的玩家":"載入中…";tr.append(td);tbody.append(tr);return}
+ const frag=document.createDocumentFragment();
+ for(let i=start;i<end;i++){
+   const r=filtered[i],tr=document.createElement("tr");
+   let vals=[r.rank_lo===r.rank_hi?fmt(r.rank_lo):fmt(r.rank_lo)+"–"+fmt(r.rank_hi),r.name,"",r.games==null?"—":fmt(r.games),Number(r.percentile).toFixed(2)];
+   for(let j=0;j<5;j++){const td=document.createElement("td");td.className=["rank","name","equiv","count","pct"][j];td.textContent=vals[j];if(j===1)td.title=r.name;if(j===2)td.append(makeTier(r.refRank));if(j===3&&r.games!=null&&r.games<10)td.classList.add("low");
+     if(j===4){const top=document.createElement("span");top.className="top-pct";top.textContent="Top "+Math.max(0,100-r.percentile).toFixed(2)+"%";const bar=document.createElement("div");bar.className="bar";bar.style.width=Math.max(0,Math.min(100,r.percentile))+"%";td.append(top,bar)}
+     tr.append(td)
+   }
+   frag.append(tr)
+ }
+ tbody.append(frag)
+}
+function filter(){if(!loaded)return;const q=norm($("search").value.trim()),min=Number($("minGames").value),tier=$("tierFilter").value;filtered=DATA.filter(r=>(!q||r.key.includes(q))&&(!min||(r.games!==null&&r.games>=min))&&(tier===""||r.refRank===Number(tier)));page=1;render()}
+$("search").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(filter,150)});
+$("minGames").addEventListener("change",filter);$("tierFilter").addEventListener("change",filter);$("pageSize").addEventListener("change",()=>{page=1;render()});
+$("prev").addEventListener("click",()=>{page--;render()});$("next").addEventListener("click",()=>{page++;render()});
+$("page").addEventListener("change",()=>{page=Number.isFinite(Number($("page").value))?Math.floor(Number($("page").value)):1;render()});
+fetch("./mmr.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(d=>{
+ if(d.schema_version!==1||!Array.isArray(d.players)||!d.model)throw Error("請先執行新版 export_leaderboard.py");
+ model=d.model;DATA=d.players.map(r=>({...r,key:norm(r.name),refRank:rankFor(r.percentile)}));loaded=true;
+ set("matches",fmt(model.games));set("players",fmt(model.scored_players));set("coverage",(model.coverage*100).toFixed(1)+"%");set("reliability",model.split_half_reliability==null?"—":Number(model.split_half_reliability).toFixed(3));
+ $("status").replaceChildren();const dot=document.createElement("span");dot.className="dot";$("status").append(dot,document.createTextNode("方向驗證通過（暫定）"));
+ const dt=model.latest_game_utc?new Date(model.latest_game_utc).toLocaleString("zh-TW",{timeZone:"Asia/Taipei"}):"—";
+ set("notes","資料截至台灣時間 "+dt+"。未能唯一連結場次的玩家 "+fmt(model.unknown_game_counts)+" 名，其場次顯示為「—」。僅供本機研究；百分位不是 Riot 官方 MMR。");
+ filter()
+}).catch(e=>{set("status","讀取失敗");$("status").classList.add("error");const td=$("rows").querySelector("td");td.textContent="無法載入 mmr.json："+e.message+"。請在 site 資料夾啟動本機 HTTP server，而非直接開啟 HTML。";td.classList.add("error");$("prev").disabled=$("next").disabled=true});
+</script>
+</body></html>
