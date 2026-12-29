@@ -7,7 +7,7 @@
 :root{color-scheme:dark;--bg:#10131a;--panel:#181e29;--panel2:#202735;--line:#2b3442;--text:#ecf0f8;--muted:#9aa9bc;--accent:#83d3bb;--amber:#f3bd79}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font:14px/1.5 system-ui,"Noto Sans TC",sans-serif;color:var(--text)}
-main{max-width:1200px;margin:0 auto;padding:42px 24px 64px}
+main{max-width:1380px;margin:0 auto;padding:42px 24px 64px}
 header{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 h1{font-size:38px;line-height:1.12;letter-spacing:-1.4px;margin:0 0 8px}p{margin:0}.sub{color:var(--muted);max-width:700px}
 .status{display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-size:12px;border:1px solid #41655e;padding:7px 10px;border-radius:999px}
@@ -28,15 +28,15 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 thead{background:#1c2330;color:var(--muted);font-size:12px}th{text-align:left;font-weight:600;padding:12px 15px}
 td{border-top:1px solid var(--line);padding:12px 15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 tbody tr:hover{background:#202938}
-.rank{width:17%;font-variant-numeric:tabular-nums}.name{width:34%;font-weight:600}.equiv{width:18%}.count{width:13%;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.pct{width:18%;text-align:right;color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
+.rank{width:13%;font-variant-numeric:tabular-nums}.name{width:26%;font-weight:600}.equiv{width:14%}.count{width:9%;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.pct{width:17%;text-align:right;color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}.recent{width:21%;text-align:right;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650}.recent .tier-label{font-size:11px;margin-top:3px}.recent .top-pct{white-space:normal;line-height:1.45}.fallback{color:var(--muted)}.recent-meta{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}.delta-up{color:#83d3bb}.delta-down{color:#ffa6a0}
 .tier-label{display:inline-flex;align-items:center;gap:7px;font-weight:650;white-space:nowrap}.tier-label::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.top-pct{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:2px}.tier-label[data-tier="challenger"]{color:#71dfea}.tier-label[data-tier="grandmaster"]{color:#ff8989}.tier-label[data-tier="master"]{color:#d8a2ff}.tier-label[data-tier="diamond"]{color:#a5b5ff}.tier-label[data-tier="emerald"]{color:#69dea7}.tier-label[data-tier="platinum"]{color:#8acccf}.tier-label[data-tier="gold"]{color:#efc36c}.tier-label[data-tier="silver"]{color:#c1cbd9}.tier-label[data-tier="bronze"]{color:#d59e72}.tier-label[data-tier="iron"]{color:#afb5bc}.reference{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.reference summary{cursor:pointer;font-weight:650}.reference summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.reference p{margin:10px 0;color:var(--muted);font-size:12px}.reference a{color:var(--accent)}.ref-table th,.ref-table td{padding:7px 10px;font-variant-numeric:tabular-nums}.ref-table th:first-child{width:28%}.ref-table td:nth-child(2),.ref-table td:nth-child(3){text-align:right}.ref-table th:not(:first-child){text-align:right}.reference .table-scroll{margin-top:10px}
-th.count,th.pct{color:var(--muted)}
+th.count,th.pct,th.recent{color:var(--muted)}
 .bar{height:3px;background:var(--accent);margin-top:5px;border-radius:3px;margin-left:auto;opacity:.7}
 .pagination{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 .controls{display:flex;align-items:center;gap:8px}.controls input{width:78px;text-align:center;padding:8px}.controls button{padding:7px 11px}
 .note{color:var(--muted);font-size:12px;margin-top:16px}.empty{text-align:center;padding:40px;color:var(--muted)}
 .error{color:#ffb3a6}.low{color:var(--amber)}
-@media(max-width:640px){main{padding:24px 10px 48px}h1{font-size:28px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:12px}.metric strong{font-size:21px}th,td{padding:10px 8px}.table-scroll>table{min-width:620px}.ref-table th:first-child{width:26%}.reference .table-scroll>table{min-width:460px}.rank{font-size:12px}.toolbar{gap:10px}.search{min-width:100%;flex-basis:100%}}
+@media(max-width:640px){main{padding:24px 10px 48px}h1{font-size:28px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:12px}.metric strong{font-size:21px}th,td{padding:10px 8px}.table-scroll>table{min-width:880px}.ref-table th:first-child{width:26%}.reference .table-scroll>table{min-width:460px}.rank{font-size:12px}.toolbar{gap:10px}.search{min-width:100%;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -55,10 +55,11 @@ th.count,th.pct{color:var(--muted)}
  <div class="toolbar">
   <div class="search"><input id="search" type="search" placeholder="搜尋 Riot ID 或名稱…" aria-label="搜尋 Riot ID"></div>
   <label>收錄場次 <select id="minGames"><option value="0">不限</option><option value="5">≥ 5</option><option value="10">≥ 10</option><option value="20">≥ 20</option><option value="30">≥ 30</option><option value="50">≥ 50</option></select></label>
-  <label>參考段位 <select id="tierFilter" aria-label="參考段位篩選"><option value="">不限</option></select></label>
+  <label>歷史參考段位 <select id="tierFilter" aria-label="歷史參考段位篩選"><option value="">不限</option></select></label>
+  <label>排序 <select id="sortBy"><option value="history">歷史 MMR</option><option value="recent">近 30 場估計</option></select></label>
   <label>每頁 <select id="pageSize"><option>50</option><option>100</option><option>200</option></select></label>
  </div>
- <div class="table-scroll"><table><thead><tr><th class="rank">樣本名次</th><th class="name">Riot ID</th><th class="equiv" title="台服單雙排段位分布的等百分位換算，非實際段位">參考段位</th><th class="count">場次</th><th class="pct">百分位 / Top</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">載入中…</td></tr></tbody></table></div>
+ <div class="table-scroll"><table><thead><tr><th class="rank">歷史名次</th><th class="name">Riot ID</th><th class="equiv" title="台服單雙排段位分布的等百分位換算，非實際段位">歷史段位</th><th class="count">場次</th><th class="pct">歷史 MMR / Top</th><th class="recent" title="最近 30 場有效已收錄對局的配對強度估計；不足 30 場沿用歷史">近 30 場 MMR / Top</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">載入中…</td></tr></tbody></table></div>
  <div class="pagination">
   <div id="summary">—</div>
   <div class="controls"><button id="prev" aria-label="上一頁">上一頁</button><input type="number" id="page" min="1" value="1" aria-label="頁碼"><span id="pages">/ 1</span><button id="next" aria-label="下一頁">下一頁</button></div>
@@ -67,8 +68,9 @@ th.count,th.pct{color:var(--muted)}
 <details class="reference" id="rankReference"><summary>完整參考段位對照（31 個段位）</summary>
 <p>依據 <a href="https://heimerdinger.lol/rank-distribution/tw" target="_blank" rel="noopener noreferrer">Heimerdinger.lol 台服單雙排分布</a> 2026-12-21 快照（315,032 位積分玩家），依各段位累積人數換算。這不是 Mayhem 官方段位，也不是玩家的真實單雙排段位；表內界線四捨五入至小數點後三位。</p>
 <div class="table-scroll"><table class="ref-table"><thead><tr><th>參考段位</th><th>百分位區間</th><th>Top % 區間</th></tr></thead><tbody id="refRows"></tbody></table></div></details>
+<div class="note" id="recentNotes">近 30 場依已收錄的有效對局估計；不是 Riot 即時 MMR。</div>
 <div class="note" id="notes">此工具僅供本機研究。百分位是評分樣本內的相對位置；不是 Riot 內部 MMR，也不保證涵蓋全台服。</div>
-<div class="note">相同的四捨五入百分位顯示並列名次區間；場次不足代表資料較少，不是個人準確率。段位僅為單雙排分布的等百分位參考，所有篩選均不會重新計算全體排名。</div>
+<div class="note">歷史名次依歷史百分位計算，並列時顯示名次區間。近 30 場估計沿用歷史尺度，不是重新計算的全體名次。段位僅為單雙排分布的等百分位參考，篩選不會重新計算排名。</div>
 </main>
 <script>
 "use strict";
@@ -121,7 +123,7 @@ function populateReference(){
 }
 populateReference();
 
-let DATA=[], filtered=[], page=1, timer, loaded=false, model;
+let DATA=[], sortedRecent=null, filtered=[], page=1, timer, loaded=false, model;
 const set=(id,text)=>$(id).textContent=text;
 function render(){
  const size=Number($("pageSize").value),pages=Math.max(1,Math.ceil(filtered.length/size));
@@ -130,31 +132,70 @@ function render(){
  let start=(page-1)*size,end=Math.min(start+size,filtered.length);
  set("summary",filtered.length?fmt(start+1)+"–"+fmt(end)+" / "+fmt(filtered.length)+" 位玩家":"0 位玩家");
  const tbody=$("rows");tbody.replaceChildren();
- if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent=loaded?"查無符合條件的玩家":"載入中…";tr.append(td);tbody.append(tr);return}
+ if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent=loaded?"查無符合條件的玩家":"載入中…";tr.append(td);tbody.append(tr);return}
  const frag=document.createDocumentFragment();
  for(let i=start;i<end;i++){
    const r=filtered[i],tr=document.createElement("tr");
-   let vals=[r.rank_lo===r.rank_hi?fmt(r.rank_lo):fmt(r.rank_lo)+"–"+fmt(r.rank_hi),r.name,"",r.games==null?"—":fmt(r.games),Number(r.percentile).toFixed(2)];
-   for(let j=0;j<5;j++){const td=document.createElement("td");td.className=["rank","name","equiv","count","pct"][j];td.textContent=vals[j];if(j===1)td.title=r.name;if(j===2)td.append(makeTier(r.refRank));if(j===3&&r.games!=null&&r.games<10)td.classList.add("low");
+   let vals=[r.rank_lo===r.rank_hi?fmt(r.rank_lo):fmt(r.rank_lo)+"–"+fmt(r.rank_hi),r.name,"",r.games==null?"—":fmt(r.games),Number(r.percentile).toFixed(2),""];
+   for(let j=0;j<6;j++){const td=document.createElement("td");td.className=["rank","name","equiv","count","pct","recent"][j];td.textContent=vals[j];if(j===1)td.title=r.name;if(j===2)td.append(makeTier(r.refRank));if(j===3&&r.games!=null&&r.games<10)td.classList.add("low");
      if(j===4){const top=document.createElement("span");top.className="top-pct";top.textContent="Top "+Math.max(0,100-r.percentile).toFixed(2)+"%";const bar=document.createElement("div");bar.className="bar";bar.style.width=Math.max(0,Math.min(100,r.percentile))+"%";td.append(top,bar)}
+     if(j===5){
+       if(!r.recentAvailable){td.textContent="—";const info=document.createElement("span");info.className="recent-meta";info.textContent="尚未計算";td.append(info)}
+       else{
+         td.textContent=r.recentValue.toFixed(2);
+         const top=document.createElement("span"), info=document.createElement("span");
+         top.className="top-pct";top.textContent="Top "+Math.max(0,100-r.recentValue).toFixed(2)+"%";
+         const tier=makeTier(rankFor(r.recentValue));
+         const windowSize=Number(model.recent.window_games);
+         info.className="recent-meta";
+         if(r.recentGames<windowSize){
+           td.classList.add("fallback");
+           info.textContent="有效 "+r.recentGames+"/"+windowSize+" 場 · 沿用歷史";
+         }else{
+           const delta=r.recentValue-r.percentile;
+           info.textContent=windowSize+" 場 · "+(delta>0?"+":"")+delta.toFixed(2)+" 百分點";
+           if(delta>0.005)info.classList.add("delta-up");else if(delta<-.005)info.classList.add("delta-down");
+         }
+         td.append(top,tier,info);
+       }
+     }
      tr.append(td)
    }
    frag.append(tr)
  }
  tbody.append(frag)
 }
-function filter(){if(!loaded)return;const q=norm($("search").value.trim()),min=Number($("minGames").value),tier=$("tierFilter").value;filtered=DATA.filter(r=>(!q||r.key.includes(q))&&(!min||(r.games!==null&&r.games>=min))&&(tier===""||r.refRank===Number(tier)));page=1;render()}
+function filter(){
+ if(!loaded)return;
+ const q=norm($("search").value.trim()),min=Number($("minGames").value),tier=$("tierFilter").value;
+ let base=DATA;
+ if($("sortBy").value==="recent"&&model.recent){
+   if(!sortedRecent)sortedRecent=DATA.slice().sort((a,b)=>b.recentValue-a.recentValue||a.rank_lo-b.rank_lo||a.key.localeCompare(b.key));
+   base=sortedRecent;
+ }
+ filtered=base.filter(r=>(!q||r.key.includes(q))&&(!min||(r.games!==null&&r.games>=min))&&(tier===""||r.refRank===Number(tier)));page=1;render()
+}
 $("search").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(filter,150)});
-$("minGames").addEventListener("change",filter);$("tierFilter").addEventListener("change",filter);$("pageSize").addEventListener("change",()=>{page=1;render()});
+$("sortBy").addEventListener("change",filter);$("minGames").addEventListener("change",filter);$("tierFilter").addEventListener("change",filter);$("pageSize").addEventListener("change",()=>{page=1;render()});
 $("prev").addEventListener("click",()=>{page--;render()});$("next").addEventListener("click",()=>{page++;render()});
 $("page").addEventListener("change",()=>{page=Number.isFinite(Number($("page").value))?Math.floor(Number($("page").value)):1;render()});
 fetch("./mmr.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(d=>{
  if(d.schema_version!==1||!Array.isArray(d.players)||!d.model)throw Error("請先執行新版 export_leaderboard.py");
- model=d.model;DATA=d.players.map(r=>({...r,key:norm(r.name),refRank:rankFor(r.percentile)}));loaded=true;
+ model=d.model;DATA=d.players.map(r=>{
+   const windowSize=Number(model.recent?.window_games);
+   const recentAvailable=!!model.recent&&Number.isInteger(r.recent_games)&&r.recent_games>=0&&r.recent_games<=windowSize&&typeof r.recent_percentile==="number"&&Number.isFinite(r.recent_percentile)&&r.recent_percentile>=0&&r.recent_percentile<=100;
+   const recentGames=recentAvailable?r.recent_games:0;
+   // Force exact historical fallback even if a malformed data row disagrees.
+   const recentValue=recentAvailable&&recentGames===windowSize?r.recent_percentile:r.percentile;
+   return {...r,key:norm(r.name),refRank:rankFor(r.percentile),recentAvailable,recentGames,recentValue}
+ });loaded=true;
+ if(!model.recent){$("sortBy").disabled=true;set("recentNotes","目前 mmr.json 為歷史版本，尚未計算近 30 場。")}
+ else {set("recentNotes","近 "+model.recent.window_games+" 場估計：以其他玩家的歷史配對強度調整，僅使用已收錄、具有足夠已評分共同玩家的有效對局，未必是實際最近 "+model.recent.window_games+" 場。有效樣本不足時沿用歷史。可估計 "+fmt(model.recent.eligible_players)+" 人；沿用歷史 "+fmt(model.recent.fallback_players)+" 人。此估計不是 Riot 即時 MMR。")};
+
  set("matches",fmt(model.games));set("players",fmt(model.scored_players));set("coverage",(model.coverage*100).toFixed(1)+"%");set("reliability",model.split_half_reliability==null?"—":Number(model.split_half_reliability).toFixed(3));
  $("status").replaceChildren();const dot=document.createElement("span");dot.className="dot";$("status").append(dot,document.createTextNode("方向驗證通過（暫定）"));
  const dt=model.latest_game_utc?new Date(model.latest_game_utc).toLocaleString("zh-TW",{timeZone:"Asia/Taipei"}):"—";
- set("notes","資料截至台灣時間 "+dt+"。未能唯一連結場次的玩家 "+fmt(model.unknown_game_counts)+" 名，其場次顯示為「—」。僅供本機研究；百分位不是 Riot 官方 MMR。");
+ set("notes","資料截至台灣時間 "+dt+"。未能唯一連結場次的玩家 "+fmt(model.unknown_game_counts)+" 名，其場次顯示為「—」。僅供本機研究；百分位不是 Riot 官方 MMR。"+(model.hidden_duplicate_rows?" 因有重複 Riot ID 隱藏 "+fmt(model.hidden_duplicate_rows)+" 筆資料；完整樣本及歷史名次維持不變。":""));
  filter()
 }).catch(e=>{set("status","讀取失敗");$("status").classList.add("error");const td=$("rows").querySelector("td");td.textContent="無法載入 mmr.json："+e.message+"。請在 site 資料夾啟動本機 HTTP server，而非直接開啟 HTML。";td.classList.add("error");$("prev").disabled=$("next").disabled=true});
 </script>
